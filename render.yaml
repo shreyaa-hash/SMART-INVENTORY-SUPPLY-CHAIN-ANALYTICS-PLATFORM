@@ -8,6 +8,7 @@ services:
       pip install -r requirements.txt &&
       npm --prefix frontend ci &&
       npm --prefix frontend run build &&
+      export PYTHONPATH=. &&
       python scripts/download_dataset.py &&
       python -m src.data_processing.pipeline &&
       python -m src.database.load_data --database-url sqlite:///./data/smart_inventory.db

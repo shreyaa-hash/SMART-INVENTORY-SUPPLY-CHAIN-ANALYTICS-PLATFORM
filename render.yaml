@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: smart-inventory-analytics-demo
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      npm --prefix frontend ci &&
+      npm --prefix frontend run build &&
+      python scripts/download_dataset.py &&
+      python -m src.data_processing.pipeline &&
+      python -m src.database.load_data --database-url sqlite:///./data/smart_inventory.db
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: DATABASE_URL
+        value: sqlite:///./data/smart_inventory.db
+      - key: CORS_ORIGINS
+        value: "*"

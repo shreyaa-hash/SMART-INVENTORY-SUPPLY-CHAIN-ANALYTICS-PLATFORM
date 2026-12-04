@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import case, func, inspect, or_, select
 from sqlalchemy.exc import SQLAlchemyError
@@ -672,6 +674,23 @@ def create_app(database_url: str | None = None) -> FastAPI:
         result = warehouse_rows.merge(stock, on="warehouse_id", how="left").merge(revenue, on="warehouse_id", how="left").fillna(0)
         result["data_source"] = "synthetic warehouse assignment; observed sales revenue"
         return result.to_dict("records")
+
+    frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    if frontend_dist.exists():
+        assets_dir = frontend_dist / "assets"
+        if assets_dir.exists():
+            app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        def frontend_routes(full_path: str):
+            if full_path == "" or full_path == "index.html":
+                return FileResponse(frontend_dist / "index.html")
+            requested = (frontend_dist / full_path).resolve()
+            if requested.is_relative_to(frontend_dist.resolve()) and requested.is_file():
+                return FileResponse(requested)
+            if full_path.startswith("api/"):
+                raise HTTPException(status_code=404, detail="Not found")
+            return FileResponse(frontend_dist / "index.html")
 
     return app
 

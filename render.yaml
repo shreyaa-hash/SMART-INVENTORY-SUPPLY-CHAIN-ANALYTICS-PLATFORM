@@ -19,5 +19,3 @@ services:
         value: 3.11.11
       - key: DATABASE_URL
         value: sqlite:///./data/smart_inventory.db
-      - key: CORS_ORIGINS
-        value: "*"

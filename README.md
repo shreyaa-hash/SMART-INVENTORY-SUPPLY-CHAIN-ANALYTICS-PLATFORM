@@ -6,7 +6,7 @@ A full-stack retail analytics platform combining transaction analysis, inventory
 
 ## Live Demo
 
-The public demo URL will be added here after the Render deployment is completed.
+A public live-demo URL is not currently configured for this repository. The included Render Blueprint can be used to create a deployment; see the deployment notes below.
 
 > **Data note:** The source dataset does not contain real warehouse stock, suppliers, purchase costs, or delivery events. Those operational attributes are generated as synthetic demonstration data. They must not be interpreted as actual retailer records.
 

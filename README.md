@@ -1,5 +1,7 @@
 # Smart Inventory & Supply Chain Analytics Platform
 
+<p align="center"><strong>🧪 Local Project — no public demo currently configured</strong> &nbsp;•&nbsp; <a href="https://github.com/shreyaa-hash/SMART-INVENTORY-SUPPLY-CHAIN-ANALYTICS-PLATFORM"><strong>💻 Source Code</strong></a></p>
+
 A full-stack retail analytics platform combining transaction analysis, inventory modelling, demand forecasting, and operational recommendations. It uses observed sales transactions from the UCI Online Retail II dataset alongside clearly labelled synthetic operational data.
 
 ## Live Demo
